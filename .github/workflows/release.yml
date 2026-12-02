@@ -36,6 +36,7 @@ jobs:
       - name: Compile Windows x64 Portable EXE
         shell: cmd
         run: |
+          set PATH=C:\msys64\mingw64\bin;%PATH%
           windres src-windows/app.rc -O coff -o src-windows/app.res
           g++ -O2 -s -static -static-libgcc -static-libstdc++ -mwindows -Isrc-windows/webview/include -Isrc-windows/webview/wv2/include -Isrc-windows/webview/compat/include src-windows/native_app.cpp src-windows/app.res -o DNS-SpeedBench-win-x64-portable.exe -lole32 -lshlwapi -lversion -ladvapi32 -luser32 -lcomctl32
       - uses: actions/upload-artifact@v4
