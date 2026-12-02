@@ -18,45 +18,32 @@ export const WindowsStatusBar: React.FC<WindowsStatusBarProps> = ({
   onExportCsv,
 }) => {
   return (
-    <footer className="flex items-center justify-between h-7 px-3 text-[11px] select-none border-t border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400">
-      {/* Left: Adapter and Network Details */}
+    <footer className="flex items-center justify-between h-7 px-3 text-[11px] select-none border-t border-[#0c192c]/10 dark:border-[#e6f0f7]/10 bg-white/85 dark:bg-[#111b2b]/90 backdrop-blur-md text-[#52657a] dark:text-[#94a8be]">
+      {/* Left: Engine Status */}
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200">
-          <Wifi className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-          <span>Adapter: Wi-Fi (802.11ax)</span>
-        </div>
-
-        <div className="hidden sm:flex items-center gap-1 text-neutral-500 dark:text-neutral-400">
-          <span>Gateway: 192.168.1.1</span>
+        <div className="flex items-center gap-1.5 font-medium text-[#0c192c] dark:text-[#e6f0f7]">
+          <Wifi className="w-3.5 h-3.5 text-[#0369a1] dark:text-[#38bdf8]" />
+          <span>DoH / Anycast Engine</span>
         </div>
 
         <div className="hidden md:flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span>{isRunning ? 'Running Live Benchmark...' : 'DNS Engine Idle'}</span>
+          <span className={`w-1.5 h-1.5 rounded-full ${isRunning ? 'bg-[#0369a1] animate-pulse' : 'bg-emerald-500'}`}></span>
+          <span>{isRunning ? 'Running Benchmark...' : 'Ready'}</span>
         </div>
       </div>
 
-      {/* Center: Query Count & Standalone Spec */}
+      {/* Center: Query Count & Attribution */}
       <div className="hidden lg:flex items-center gap-4">
         <div className="flex items-center gap-1">
-          <Clock className="w-3 h-3 text-neutral-400" />
+          <Clock className="w-3 h-3 opacity-70" />
           <span>Queries Probed:</span>
-          <span className="font-mono tabular-nums font-semibold text-neutral-800 dark:text-neutral-200">
+          <span className="font-mono tabular-nums font-semibold text-[#0c192c] dark:text-[#e6f0f7]">
             {totalTestedQueries}
           </span>
         </div>
 
         <div className="flex items-center gap-1">
-          <Cpu className="w-3 h-3 text-neutral-400" />
-          <span>Exe Footprint:</span>
-          <span className="font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
-            2.4 MB RAM
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <HardDrive className="w-3 h-3 text-neutral-400" />
-          <span>DNS SpeedBench v1.0 · Rohith Varma</span>
+          <span>DNS SpeedBench v2.0 · rohithvarma.in</span>
         </div>
       </div>
 

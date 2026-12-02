@@ -36,7 +36,13 @@ const STORAGE_SELECTED_KEY = 'dns_speedbench_selected_resolvers_v1';
 const STORAGE_HISTORY_KEY = 'dns_speedbench_benchmark_history_v1';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('dns_speedbench_theme_v2');
+      if (saved !== null) return saved === 'dark';
+    } catch (e) {}
+    return false;
+  });
   const [isFullscreenWindow, setIsFullscreenWindow] = useState(false);
   const [activeTab, setActiveTab] = useState<
     'benchmark' | 'visualize' | 'table' | 'history' | 'manager' | 'probe' | 'export'
@@ -477,7 +483,7 @@ export default function App() {
 
   const handleExportCsv = () => {
     const csv = generateResultsCsv(results);
-    downloadFile(csv, `DNS_SpeedBench_v1_Results_${Date.now()}.csv`, 'text/csv');
+    downloadFile(csv, `DNS_SpeedBench_v2_Results_${Date.now()}.csv`, 'text/csv');
   };
 
   const handleSelectResolverForProbe = (resolver: DNSResolver) => {
@@ -490,11 +496,17 @@ export default function App() {
     .sort((a, b) => a.avgLatencyMs - b.avgLatencyMs)[0];
 
   return (
-    <div className={`h-screen w-screen flex flex-col bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 overflow-hidden select-none ${darkMode ? 'dark' : ''}`}>
+    <div className={`h-screen w-screen flex flex-col bg-gradient-to-b from-[#f8fbfd] to-[#e6f0f7] dark:from-[#0b1320] dark:to-[#090f1a] text-[#0c192c] dark:text-[#e6f0f7] overflow-hidden select-none ${darkMode ? 'dark' : ''}`}>
       {/* App Command Bar & Ribbon Navigation */}
       <WindowsTitleBar
         darkMode={darkMode}
-        onToggleTheme={() => setDarkMode(!darkMode)}
+        onToggleTheme={() => {
+          const next = !darkMode;
+          setDarkMode(next);
+          try {
+            localStorage.setItem('dns_speedbench_theme_v2', next ? 'dark' : 'light');
+          } catch (e) {}
+        }}
         onOpenPortableModal={() => setIsPortableModalOpen(true)}
         onOpenAboutModal={() => setIsAboutModalOpen(true)}
         onOpenSelectorModal={() => setIsSelectorModalOpen(true)}
@@ -504,7 +516,7 @@ export default function App() {
       />
 
       {/* Window Content Viewport */}
-      <main className="flex-1 overflow-y-auto min-h-0 bg-neutral-50 dark:bg-neutral-950">
+      <main className="flex-1 overflow-y-auto min-h-0">
         {activeTab === 'benchmark' && (
           <BenchmarkView
             results={results.filter((r) => selectedResolverIds.includes(r.resolverId))}

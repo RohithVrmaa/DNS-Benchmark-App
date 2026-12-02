@@ -79,18 +79,18 @@ export const BenchmarkView: React.FC<BenchmarkViewProps> = ({
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-7xl mx-auto w-full">
       {/* Control Banner & Quick Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white/85 dark:bg-[#111b2b]/88 backdrop-blur-md border border-[#0c192c]/10 dark:border-[#e6f0f7]/10 shadow-xs">
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
-            <h1 className="text-lg font-semibold text-neutral-900 dark:text-white tracking-tight">
+            <h1 className="text-lg font-bold text-[#0c192c] dark:text-[#e6f0f7] tracking-tight">
               DNS Resolver Benchmark
             </h1>
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">
-              · {selectedResolverCount} of {totalAvailableResolvers} Resolvers active
+            <span className="text-xs font-mono text-[#52657a] dark:text-[#94a8be]">
+              · {selectedResolverCount}/{totalAvailableResolvers} active
             </span>
           </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-            Measure Anycast latency, cached response speed, and uncached domain recursion across the top public DNS providers.
+          <p className="text-xs text-[#52657a] dark:text-[#94a8be] mt-0.5">
+            Measure Anycast latency, cached response speed, and uncached recursion across public and custom DNS resolvers.
           </p>
         </div>
 

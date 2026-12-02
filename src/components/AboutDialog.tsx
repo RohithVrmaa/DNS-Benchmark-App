@@ -12,15 +12,15 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/70">
           <div className="flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-6 h-6 rounded bg-blue-600 text-white shadow-xs">
+            <div className="flex items-center justify-center w-6 h-6 rounded bg-[#0369a1] text-white shadow-xs">
               <Zap className="w-4 h-4 fill-current" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-neutral-900 dark:text-white">
-                DNS SpeedBench v1.0
+              <h2 className="text-sm font-bold text-[#0c192c] dark:text-white">
+                DNS SpeedBench v2.0
               </h2>
-              <p className="text-[11px] text-neutral-500">
-                Standalone Portable Edition
+              <p className="text-[11px] text-[#52657a] dark:text-[#94a8be]">
+                Lightweight DNS Benchmark Utility
               </p>
             </div>
           </div>
@@ -34,36 +34,33 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ onClose }) => {
 
         {/* Content */}
         <div className="p-5 flex flex-col gap-4">
-          <div className="p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+          <div className="p-3 rounded-xl bg-[#f0f6fa] dark:bg-[#0b1320] border border-[#0c192c]/10 dark:border-[#e6f0f7]/10 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#0369a1] text-white flex items-center justify-center font-bold text-sm shrink-0">
               RV
             </div>
             <div>
-              <div className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">
-                Author & Developer
+              <div className="text-[11px] text-[#0369a1] dark:text-[#38bdf8] font-semibold uppercase tracking-wider">
+                Developer
               </div>
-              <div className="text-sm font-bold text-neutral-900 dark:text-white">
+              <div className="text-sm font-bold text-[#0c192c] dark:text-white">
                 Rohith Varma
               </div>
-              <div className="text-[11px] text-neutral-500">
-                Lead Software Engineer
-              </div>
+              <a href="https://rohithvarma.in" target="_blank" rel="noreferrer" className="text-[11px] text-[#52657a] dark:text-[#94a8be] hover:text-[#0369a1] hover:underline">
+                rohithvarma.in
+              </a>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 text-neutral-600 dark:text-neutral-300 leading-relaxed text-[11.5px]">
+          <div className="flex flex-col gap-2 text-[#52657a] dark:text-[#94a8be] leading-relaxed text-[11.5px]">
             <p>
-              <strong>DNS SpeedBench v1.0</strong> is a high-performance Windows desktop benchmarking utility designed to probe, compare, and configure DNS Anycast resolvers with microsecond accuracy.
-            </p>
-            <p>
-              Built strictly as a <strong>zero-installation portable application</strong>: no registry pollution, no background services, and zero network bloat.
+              <strong className="text-[#0c192c] dark:text-white">DNS SpeedBench v2.0</strong> is a desktop utility to measure, compare, and configure DNS resolvers by latency, jitter, and reliability.
             </p>
           </div>
 
-          <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-700/80 flex flex-col gap-1.5 font-mono text-[11px]">
+          <div className="p-3 rounded-xl bg-[#f8fbfd] dark:bg-[#0b1320] border border-[#0c192c]/10 dark:border-[#e6f0f7]/10 flex flex-col gap-1.5 font-mono text-[11px]">
             <div className="flex justify-between">
-              <span className="text-neutral-400 font-sans">Version:</span>
-              <span className="font-semibold text-neutral-800 dark:text-neutral-200">1.0.0 (Release)</span>
+              <span className="text-[#52657a] dark:text-[#94a8be] font-sans">Version:</span>
+              <span className="font-semibold text-[#0c192c] dark:text-[#e6f0f7]">2.0.0</span>
             </div>
             <div className="flex justify-between">
               <span className="text-neutral-400 font-sans">Architecture:</span>

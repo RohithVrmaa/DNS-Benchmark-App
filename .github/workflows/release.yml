@@ -1,0 +1,80 @@
+name: Release DNS SpeedBench
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+
+  build-windows:
+    needs: build-web
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+      - name: Compile Windows x64 Portable EXE
+        shell: cmd
+        run: |
+          windres src-windows/app.rc -O coff -o src-windows/app.res
+          g++ -O2 -s -static -static-libgcc -static-libstdc++ -mwindows -Isrc-windows/webview/include -Isrc-windows/webview/wv2/include -Isrc-windows/webview/compat/include src-windows/native_app.cpp src-windows/app.res -o DNS-SpeedBench-win-x64-portable.exe -lole32 -lshlwapi -lversion -ladvapi32 -luser32 -lcomctl32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: DNS-SpeedBench-win-x64-portable.exe
+
+  build-android:
+    needs: build-web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+      - name: Install Android Build Tools & Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y android-sdk aapt apksigner zipalign dalvik-exchange python3-pil
+      - name: Build Universal Android APK
+        run: python3 scripts/build-android-apk.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: release-bin/*.apk
+
+  release:
+    needs: [build-windows, build-android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts/
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/windows-exe/*.exe
+            artifacts/android-apk/*.apk
+          generate_release_notes: true
